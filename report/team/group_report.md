@@ -21,7 +21,15 @@ Nếu ước lượng phần chênh lệch recall theo nguyên nhân, ghi cách 
 
 ## Căn cứ sửa nhãn
 
-Ghi số thứ tự thao tác trong `fixes.csv`, lý do và phép đo LiDAR đã kiểm. Ghi phần chất lượng nhãn khôi phục khi coach trả kết quả.
+Nhóm nộp **30/30 thao tác** trong `ket-qua/fixes.csv` (kiểm tuần tự 0 lỗi, tác động trực tiếp ~102 dòng nhãn). Mọi thao tác dựa trên điểm LiDAR (`support.csv`, `bev_points`), quỹ đạo bù chuyển động xe thu (`ego.json`) và đối chiếu độc lập với v1, không sửa nhãn cho khớp dự đoán v2 (0/30 thao tác chỉ xảy ra ở v2):
+
+- **Thao tác #1–#8 (8 `split`, ~29 dòng):** tách track bị gộp/nhảy sang vật khác khi quỹ đạo bù ego nhảy phi vật lý hoặc có hai vật tồn tại song song trước/sau điểm tách.
+- **Thao tác #9 (1 `merge`, ~2 dòng):** gộp hai track không trùng frame, cùng class/kích thước, khớp dự phóng quỹ đạo 2 chiều.
+- **Thao tác #10–#15 (6 `set_size`, ~36 dòng, toàn bộ class 1):** sửa kích thước nhảy/trôi nội tại hoặc lệch chuẩn class và cụm điểm LiDAR, đặt lại theo phần ổn định của track / cụm LiDAR (không sửa nhầm lỗi v2 co chiều dài class 3).
+- **Thao tác #16–#19 (4 `set_class`, ~24 dòng):** sửa sai class khi kích thước hộp và cụm điểm LiDAR mâu thuẫn rõ với class cũ.
+- **Thao tác #20–#30 (11 `set_yaw`, 11 dòng):** sửa các frame lật hướng ~180° ngược hướng di chuyển bù ego và các frame liền kề.
+- **Không sửa trong 30 thao tác (khuyến nghị hệ thống):** đoạn lệch 1 frame ở `sequence_03` f22–30 (PRC, cần đồng bộ lại dữ liệu thay vì sửa từng hộp); các xe bị che khuất 0 điểm (SNS, không xóa bằng `delete_label`); thiếu nhãn trên vật thật (không có thao tác `add_label`).
+- **Chất lượng nhãn khôi phục:** *[cập nhật sau khi coach trả kết quả mốc phút 110]*.
 
 ## Phát hiện
 
