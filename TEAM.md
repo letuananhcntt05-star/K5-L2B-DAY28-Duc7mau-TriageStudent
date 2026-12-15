@@ -1,15 +1,5 @@
 # Thành viên và phân công · Day 28
 
-<<<<<<< HEAD
-- Tên nhóm: **[nhóm điền]**
-- Mã nhóm dùng cho evalkit và giao diện: **[nhóm chốt trước phút 10, sau đó không đổi]**
-
-| Họ và tên | MSSV | Vai trò | Phần việc | Tỉ trọng |
-| --- | --- | --- | --- | ---: |
-| Trưởng nhóm (chủ repo) | [điền khi repo private] | P1 Trưởng đánh giá, kiêm P5 Điều phối | T1, T2, T3; 4 episode ở T4; giữ giờ, tag và bảo mật dữ liệu | 31% |
-| Thành | [điền khi repo private] | P2 Trưởng phân loại, kiêm P3 Trưởng sửa nhãn | T4: 24 episode và hợp nhất `triage.json`; T5: `fixes.csv` | 34% |
-| Đức | [điền khi repo private] | P4 Trưởng báo cáo | T4: 12 episode; T6: recall có trọng số, báo cáo, quyết định, slide | 35% |
-=======
 - Tên nhóm: Duc7mau
 - Mã nhóm dùng cho evalkit và giao diện: `DUC7MAU`
 
@@ -18,7 +8,6 @@
 | Le Tuan Anh (Trưởng nhóm) | 2A202604064 | P1 Trưởng đánh giá, kiêm P5 Điều phối | T1, T2, T3; 4 episode ở T4; giữ giờ, tag và bảo mật dữ liệu | 31% |
 | Pham Trung Thanh | 2A202604050 | P2 Trưởng phân loại, kiêm P3 Trưởng sửa nhãn | T4: 24 episode và hợp nhất `triage.json`; T5: `fixes.csv` | 34% |
 | Đức (bổ sung họ tên đầy đủ) | 2A202604036 | P4 Trưởng báo cáo | T4: 12 episode; T6: recall có trọng số, báo cáo, quyết định, slide | 35% |
->>>>>>> e66e8fcab7b8a9b8d79c4b8f1ca360145efe7903
 
 Nhóm có 3 người nên có bạn kiêm hai vai. Tài liệu lab viết cho nhóm 4–5 người, cần coach xác nhận trước buổi.
 
