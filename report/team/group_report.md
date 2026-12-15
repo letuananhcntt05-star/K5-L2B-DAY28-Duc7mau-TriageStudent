@@ -12,22 +12,22 @@ Recall gộp v1 = **83,38%** (`5683/6816`), v2 = **79,78%** (`5438/6816`). Chên
 
 | Nguyên nhân | Số episode trong mẫu v2 | Số đã phân loại dùng làm mẫu số |
 | --- | ---: | ---: |
-| MDL | 26 (65,0%) | 40 |
+| MDL | 25 (62,5%) | 40 |
 | SNS | 7 (17,5%) | 40 |
-| LBL | 4 (10,0%) | 40 |
+| LBL | 5 (12,5%) | 40 |
 | PRC | 3 (7,5%) | 40 |
 
 **Quy phần chênh lệch và giới hạn:** Mẫu 40 episode chỉ mô tả phân bố lỗi của riêng **v2** theo tầng ưu tiên (`24` episode cấu trúc `id/cls/yaw/size`, sau đó `miss/fp ≥ 3` frame trên tổng `1009` episode), nên **chưa đủ chứng cứ để quy trực tiếp 3,59 điểm suy giảm theo tỉ lệ phần trăm của mẫu 40 episode**. Tuy nhiên, khi **so từng cặp hộp ở cùng frame và track giữa v1 và v2** trên toàn bộ `6816` hộp nhãn (giữ nguyên nhãn và dữ liệu LiDAR), toàn bộ `245` TP mất thêm đều đến từ phía mô hình (`243/245` hộp có `≥ 8` điểm LiDAR; `210/245` là `class 5` ở khoảng cách `10–40 m` làm recall class 5 giảm `40,2` điểm từ `84,5%` xuống `44,3%`; bỏ class 5 ra thì recall chỉ giảm `0,6` điểm từ `83,3%` xuống `82,7%`).
 
 ## Căn cứ sửa nhãn
 
-Nhóm nộp **30/30 thao tác** trong `ket-qua/fixes.csv` (kiểm tuần tự 0 lỗi, tác động trực tiếp ~102 dòng nhãn). Mọi thao tác dựa trên điểm LiDAR (`support.csv`, `bev_points`), quỹ đạo bù chuyển động xe thu (`ego.json`) và đối chiếu độc lập với v1, không sửa nhãn cho khớp dự đoán v2 (0/30 thao tác chỉ xảy ra ở v2):
+Nhóm nộp **27/30 thao tác** trong `ket-qua/fixes.csv` (kiểm tuần tự 0 lỗi, tác động trực tiếp ~89 dòng nhãn). Mọi thao tác dựa trên điểm LiDAR (`support.csv`, `bev_points`), quỹ đạo bù chuyển động xe thu (`ego.json`) và đối chiếu độc lập với v1, không sửa nhãn cho khớp dự đoán v2 (0/27 thao tác chỉ xảy ra ở v2):
 
-- **Thao tác #1–#8 (8 `split`, ~29 dòng):** tách track bị gộp/nhảy sang vật khác khi quỹ đạo bù ego nhảy phi vật lý hoặc có hai vật tồn tại song song trước/sau điểm tách.
-- **Thao tác #9 (1 `merge`, ~2 dòng):** gộp hai track không trùng frame, cùng class/kích thước, khớp dự phóng quỹ đạo 2 chiều.
-- **Thao tác #10–#15 (6 `set_size`, ~36 dòng, toàn bộ class 1):** sửa kích thước nhảy/trôi nội tại hoặc lệch chuẩn class và cụm điểm LiDAR, đặt lại theo phần ổn định của track / cụm LiDAR (không sửa nhầm lỗi v2 co chiều dài class 3).
-- **Thao tác #16–#19 (4 `set_class`, ~24 dòng):** sửa sai class khi kích thước hộp và cụm điểm LiDAR mâu thuẫn rõ với class cũ.
-- **Thao tác #20–#30 (11 `set_yaw`, 11 dòng):** sửa các frame lật hướng ~180° ngược hướng di chuyển bù ego và các frame liền kề.
+- **Thao tác #1–#5 (5 `split`, ~16 dòng):** tách track bị gộp/hoán đổi ID đúng tại frame chuyển vật khi quỹ đạo bù ego nhảy phi vật lý và hai vật tồn tại song song trước/sau điểm tách.
+- **Thao tác #6 (1 `merge`, ~2 dòng):** gộp hai track không trùng frame, cùng class/kích thước, khớp dự phóng quỹ đạo 2 chiều.
+- **Thao tác #7–#12 (6 `set_size`, ~36 dòng, toàn bộ class 1):** sửa kích thước nhảy/trôi nội tại hoặc lệch chuẩn class và cụm điểm LiDAR, đặt lại theo phần ổn định của track / cụm LiDAR (không sửa nhầm lỗi v2 co chiều dài class 3).
+- **Thao tác #13–#16 (4 `set_class`, ~24 dòng):** sửa sai class khi kích thước hộp và cụm điểm LiDAR mâu thuẫn rõ với class cũ.
+- **Thao tác #17–#27 (11 `set_yaw`, 11 dòng):** sửa các frame lật hướng ~180° ngược hướng di chuyển bù ego và các frame liền kề.
 - **Không sửa trong 30 thao tác (khuyến nghị hệ thống):** đoạn lệch 1 frame ở `sequence_03` f22–30 (PRC, cần đồng bộ lại dữ liệu thay vì sửa từng hộp); các xe bị che khuất 0 điểm (SNS, không xóa bằng `delete_label`); thiếu nhãn trên vật thật (không có thao tác `add_label`).
 - **Chất lượng nhãn khôi phục:** *[cập nhật sau khi coach trả kết quả mốc phút 110]*.
 
@@ -35,9 +35,9 @@ Nhóm nộp **30/30 thao tác** trong `ket-qua/fixes.csv` (kiểm tuần tự 0 
 
 | # | Nguyên nhân gốc | Bằng chứng (số) | Khuyến nghị | Ưu tiên |
 | ---: | --- | --- | --- | :---: |
-| 1 | **MDL** (v2 bỏ sót class 5 & co chiều dài class 3) | Class 5 tụt từ `84,5%` (`441/522`) xuống `44,3%` (`231/522`, Δ `−40,2` điểm), toàn bộ `210` TP mất thuộc vùng `10–40 m`; `125/125` hộp `class 3` khớp của v2 bị co chiều dài còn trung vị `0,62×` (v1 là `1,00×`, `0/125` lỗi size); `MDL` chiếm `26/40` episode mẫu (`10 id`, `6 size`, `4 miss`, `3 fp`, `2 cls`, `1 yaw`). | Kiểm tra lại đầu ra/anchor/hậu xử lý của detector v2 cho `class 5` (tầm `10–40 m`) và chuẩn hóa kích thước `class 3`; sửa bộ liên kết tracker giảm `IDSW` (`49 → 94`). | **P0** |
+| 1 | **MDL** (v2 bỏ sót class 5 & co chiều dài class 3) | Class 5 tụt từ `84,5%` (`441/522`) xuống `44,3%` (`231/522`, Δ `−40,2` điểm), toàn bộ `210` TP mất thuộc vùng `10–40 m`; `125/125` hộp `class 3` khớp của v2 bị co chiều dài còn trung vị `0,62×` (v1 là `1,00×`, `0/125` lỗi size); `MDL` chiếm `25/40` episode mẫu (`10 id`, `6 size`, `4 miss`, `3 fp`, `1 cls`, `1 yaw`). | Kiểm tra lại đầu ra/anchor/hậu xử lý của detector v2 cho `class 5` (tầm `10–40 m`) và chuẩn hóa kích thước `class 3`; sửa bộ liên kết tracker giảm `IDSW` (`49 → 94`). | **P0** |
 | 2 | **PRC** (lệch 1 frame nhãn ở `sequence_03`) | Đoạn `sequence_03` f22–30 có recall chỉ `7,6%` (`9/118`) ở cả v1 và v2 khi khớp cùng frame `f`, nhưng dịch nhãn sang `f+1` tăng lên `93,2%` (`110/118`); chiếm `3/40` episode mẫu. | Đồng bộ lại timestamp/chỉ số frame giữa LiDAR và nhãn ở `sequence_03` f22–30 trước khi huấn luyện hoặc chấm lại. | **P1** |
-| 3 | **SNS** (vùng 0 điểm LiDAR) & **LBL** (nhãn nhiễu cục bộ) | `702/1133` hộp v1 bỏ sót nằm ở 5 đoạn thấp chung, trong đó 4 đoạn (`sequence_01, 03, 04, 05`) dồn `560` hộp `0` điểm vào cung `120°` (`SNS` `7/40` mẫu); `LBL` chiếm `4/40` mẫu (`3 id`, `1 yaw`) và đã sửa 30 thao tác đại diện trong `fixes.csv`. | Kiểm tra log che khuất/góc quét LiDAR ở 4 đoạn `0` điểm (không xóa nhãn `SNS`); rà soát thêm các track `LBL` ngoài 30 thao tác (tách/nhập track, lật hướng, bổ sung nhãn thiếu). | **P2** |
+| 3 | **SNS** (vùng 0 điểm LiDAR) & **LBL** (nhãn nhiễu cục bộ) | `702/1133` hộp v1 bỏ sót nằm ở 5 đoạn thấp chung, trong đó 4 đoạn (`sequence_01, 03, 04, 05`) dồn `560` hộp `0` điểm vào cung `120°` (`SNS` `7/40` mẫu); `LBL` chiếm `5/40` mẫu (`3 id`, `1 yaw`, `1 cls`) và đã sửa 27 thao tác đại diện trong `fixes.csv`. | Kiểm tra log che khuất/góc quét LiDAR ở 4 đoạn `0` điểm (không xóa nhãn `SNS`); rà soát thêm các track `LBL` ngoài 27 thao tác (tách/nhập track, lật hướng, bổ sung nhãn thiếu). | **P2** |
 
 ## Recall có trọng số theo class
 
